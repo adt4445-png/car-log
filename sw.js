@@ -1,6 +1,6 @@
 /* 차계부 service worker — offline app shell only.
    Every record lives in this device's localStorage; nothing is sent anywhere. */
-const CACHE = "car-log-v2";
+const CACHE = "car-log-v3";
 const ASSETS = [
   "./",
   "./index.html",
