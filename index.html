@@ -787,6 +787,10 @@
           </div>
         </div>
       </div>
+      <div class="field">
+        <label for="f-enddate">계약 만기일 (비우면 시작일+기간으로 자동 계산)</label>
+        <input type="date" id="f-enddate">
+      </div>
       <div class="two">
         <div class="field">
           <label for="f-startodo">시작 시 주행거리</label>
@@ -898,6 +902,7 @@
     annualKm: null,
     years: null,
     startDate: '',
+    endDate: '',
     startOdo: 0,
     currentOdo: null,
     ratePerKm: 100,
@@ -1014,6 +1019,7 @@
       s.annualKm = num(raw.annualKm);
       s.years = num(raw.years);
       s.startDate = /^\d{4}-\d{2}-\d{2}$/.test(raw.startDate || '') ? raw.startDate : '';
+      s.endDate = /^\d{4}-\d{2}-\d{2}$/.test(raw.endDate || '') ? raw.endDate : '';
       s.startOdo = nz(raw.startOdo);
       s.currentOdo = num(raw.currentOdo);
       if (raw.ratePerKm != null) s.ratePerKm = nz(raw.ratePerKm);
@@ -1164,14 +1170,17 @@
     var remain = total > 0 ? total - driven : null;
     var start = parseDateKey(s.startDate);
     var years = nz(s.years);
-    var endKey = start && years > 0 ? addYearsKey(s.startDate, years) : '';
+    var endKey = /^\d{4}-\d{2}-\d{2}$/.test(s.endDate || '')
+      ? s.endDate
+      : (start && years > 0 ? addYearsKey(s.startDate, years) : '');
     var end = parseDateKey(endKey);
     var today = now || new Date();
     var elapsed = start ? Math.max(1, daysBetween(start, today)) : 0;
-    var remainDays = end ? Math.max(0, daysBetween(today, end)) : 0;
+    var remainDays = end ? daysBetween(today, end) : null;
+    var remainDaysPos = remainDays !== null ? Math.max(0, remainDays) : 0;
     var daily = start ? driven / Math.max(1, elapsed) : estimateDaily(entries);
     if (!isFinite(daily) || daily < 0) daily = 0;
-    var projected = end && daily > 0 ? cur + daily * remainDays : null;
+    var projected = end && daily > 0 ? cur + daily * remainDaysPos : null;
     var cap = total > 0 ? startOdo + total : null;
     var free = nz(s.freeKm);
     var rate = nz(s.ratePerKm);
@@ -1356,6 +1365,25 @@
     return fuels[0];
   }
 
+  function formatRemainDays(d) {
+    if (d === null || d === undefined) return '';
+    if (d < 0) return '만기 ' + nf(Math.abs(d)) + '일 지남';
+    if (d === 0) return '오늘 만기';
+    return 'D-' + nf(d) + '일';
+  }
+
+  function formatRemainSub(d) {
+    if (d === null || d === undefined) return '';
+    if (d <= 0) return '';
+    var m = Math.round(d / 30.4);
+    if (m >= 12) {
+      var y = Math.floor(m / 12);
+      var rm = m % 12;
+      return '약 ' + y + '년' + (rm > 0 ? ' ' + rm + '개월' : '');
+    }
+    return m >= 1 ? '약 ' + m + '개월' : '';
+  }
+
   function renderHero() {
     var ci = contractInfo(settings, state.entries);
     var has = ci.total > 0;
@@ -1397,8 +1425,17 @@
       h +=     '<span>' + (ci.remain !== null && ci.remain >= 0
         ? '남은 <b>' + nf(ci.remain) + 'km</b>'
         : '<b>' + nf(Math.abs(ci.remain || 0)) + 'km</b> 초과') + '</span>';
+      if (ci.remainDays !== null) {
+        h +=   '<span>남은 일정 <b>' + formatRemainDays(ci.remainDays) + '</b></span>';
+      }
       h +=     projTxt;
       h +=   '</div>';
+      h += '</div>';
+    } else if (ci.remainDays !== null) {
+      var subD = formatRemainSub(ci.remainDays);
+      h += '<div class="c-line">';
+      h +=   '<div class="c-empty"><span>만기 <b>' + formatRemainDays(ci.remainDays) + '</b>' + (subD ? ' (' + subD + ')' : '') + ' · 약정 km도 넣어 보세요</span>';
+      h +=   '<button data-act="open-settings">약정 입력</button></div>';
       h += '</div>';
     } else {
       h += '<div class="c-line">';
@@ -1567,9 +1604,14 @@
     h += '<div class="c-bar" style="margin:10px 0 4px"><i class="' + cls + '" style="width:' + clamp(pct, 0, 100).toFixed(1) + '%"></i></div>';
     h += '<div class="c-txt" style="margin:6px 0 12px"><span>진행 <b>' + pct.toFixed(1) + '%</b></span><span>' + nf(ci.driven) + ' / ' + nf(ci.total) + 'km</span></div>';
     h += '<dl>';
-    h += kv('계약 기간', ci.startKey
-      ? fmtDateDot(ci.startKey) + ' ~ ' + (ci.endKey ? fmtDateDot(ci.endKey) : '미입력')
-      : '시작일 미입력');
+    h += kv('계약 기간', ci.startKey || ci.endKey
+      ? (ci.startKey ? fmtDateDot(ci.startKey) : '시작일 미입력') + ' ~ ' + (ci.endKey ? fmtDateDot(ci.endKey) : '만기일 미입력')
+      : '기간 미입력');
+    if (ci.remainDays !== null) {
+      h += kv('남은 일정', formatRemainDays(ci.remainDays),
+        ci.remainDays < 0 ? 'over' : (ci.remainDays <= 60 ? 'warn' : 'em'),
+        formatRemainSub(ci.remainDays));
+    }
     h += kv('약정 주행거리', nf(ci.total) + 'km');
     h += kv('현재 주행거리', nf(ci.cur) + 'km');
     h += kv('남은 주행거리',
@@ -2088,7 +2130,7 @@
       : nz(val('f-contractkm'));
     var years = nz(val('f-years'));
     var startKey = val('f-startdate');
-    var endKey = startKey && years > 0 ? addYearsKey(startKey, years) : '';
+    var endKey = val('f-enddate') || (startKey && years > 0 ? addYearsKey(startKey, years) : '');
     var h;
     if (total > 0) {
       h = '총 약정 ' + nf(total) + 'km' + (endKey ? ' · 만기 ' + endKey.replace(/-/g, '.') : '');
@@ -2104,6 +2146,7 @@
     setVal('f-vehicle', settings.vehicle || '');
     setVal('f-fueltype', settings.fuel || '휘발유');
     setVal('f-startdate', settings.startDate || '');
+    setVal('f-enddate', settings.endDate || '');
     setVal('f-contractkm', settings.contractKm ? nf(settings.contractKm) : '');
     setVal('f-annual', settings.annualKm ? nf(settings.annualKm) : '');
     setVal('f-years', settings.years ? String(settings.years) : '');
@@ -2130,6 +2173,7 @@
       annualKm: num(val('f-annual')),
       years: num(val('f-years')),
       startDate: val('f-startdate'),
+      endDate: val('f-enddate'),
       startOdo: nz(val('f-startodo')),
       currentOdo: num(val('f-currentodo')),
       ratePerKm: nz(val('f-rate')),
