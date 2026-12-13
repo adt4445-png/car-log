@@ -3,82 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8f4f0">
 <title>차계부</title>
 <style>
+  @font-face {
+    font-family: "DSEG7 Classic";
+    src: url("fonts/DSEG7Classic-Bold.ttf") format("truetype");
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
   :root {
-    --bg: #f6f3ea;
-    --bg-dot: rgba(15, 118, 110, 0.045);
-    --surface: #fffdf9;
-    --surface-2: #edf5f3;
-    --surface-3: #dfece8;
-    --line: #dfece8;
-    --line-strong: #c2dbd4;
-    --ink: #132a27;
-    --ink-2: #4b635f;
-    --ink-3: #6f8581;
-    --navy: #0f766e;
-    --navy-2: #0d9488;
-    --on-navy: #ffffff;
-    --amber: #b4741a;
-    --amber-soft: #f7edd9;
-    --blue: #2563eb;
-    --blue-soft: #e8eff7;
-    --teal: #0f766e;
-    --teal-soft: #e2f0ee;
-    --violet: #6a5a96;
-    --violet-soft: #ede9f5;
-    --gray: #7c838f;
-    --gray-soft: #eceae4;
-    --red: #b4453c;
-    --red-soft: #f8e7e4;
+    --bg-1: #e8f4f0;
+    --bg-2: #f8faf9;
+    --surface: #ffffff;
+    --surface-2: #f1f7f5;
+    --surface-3: #e4efec;
+    --line: #e5eeeb;
+    --line-2: #d3e4e0;
+    --ink: #10312c;
+    --ink-2: #47625d;
+    --ink-3: #7d938e;
+    --brand: #0f766e;
+    --brand-2: #0d9488;
+    --brand-3: #14b8a6;
+    --brand-soft: #e4f3f0;
+    --brand-ink: #0b5751;
+    --amber: #b4761f;
+    --amber-soft: #fbf1de;
+    --blue: #2f6fd0;
+    --blue-soft: #ebf1fb;
+    --violet: #6b5aa8;
+    --violet-soft: #efecf8;
+    --teal: #2f8f86;
+    --teal-soft: #e5f2f0;
+    --gray: #7d8a93;
+    --gray-soft: #eef1f2;
+    --red: #b4392f;
+    --red-soft: #fdeae8;
     --green: #0f766e;
-    --green-soft: #e2f0ee;
-    --btn-bg: #0f766e;
-    --btn-fg: #ffffff;
-    --shadow: 0 1px 2px rgba(15, 118, 110, 0.05), 0 10px 26px rgba(15, 118, 110, 0.06);
-    --radius: 18px;
+    --green-soft: #e4f3f0;
+    --shadow: 0 1px 2px rgba(16, 49, 44, 0.04), 0 14px 30px -22px rgba(16, 49, 44, 0.35);
+    --radius: 20px;
     --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     --font-num: "JetBrains Mono", "Pretendard", ui-monospace, "SFMono-Regular", monospace;
-    --font-label: "Barlow Condensed", "Pretendard", -apple-system, sans-serif;
+    --font-odo: "DSEG7 Classic", "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
-    background-color: var(--bg);
-    background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
-    background-size: 5px 5px;
+    background-color: var(--bg-2);
+    background-image: linear-gradient(178deg, #e8f4f0 0%, #f2f8f6 38%, #f8faf9 66%);
+    background-repeat: no-repeat;
+    background-size: 100% 640px;
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.42;
+    word-break: keep-all;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    min-height: 100vh;
   }
   body.no-scroll { overflow: hidden; }
 
   button { font-family: inherit; color: inherit; }
-  .app { max-width: 1040px; margin: 0 auto; padding: 12px 14px 8px; }
+  .app {
+    max-width: 920px; margin: 0 auto;
+    padding: 10px 14px calc(168px + env(safe-area-inset-bottom));
+  }
 
   /* ---------- header ---------- */
-  .topbar {
-    display: flex; align-items: center; gap: 10px;
-    padding: 4px 2px 12px;
+  .topbar { display: flex; align-items: center; gap: 11px; padding: 6px 2px 12px; }
+  .plate {
+    height: 38px; padding: 0 9px; flex: none; border-radius: 9px;
+    background: #fff; border: 2px solid #17352f;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 0 rgba(16, 49, 44, 0.08);
   }
-  .badge {
-    width: 40px; height: 40px; border-radius: 12px; flex: none;
-    background: linear-gradient(155deg, #14b8a6, #0f766e);
-    color: #ffffff; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.24);
-  }
-  .badge svg { width: 26px; height: 14px; display: block; }
+  .plate svg { width: 34px; height: 17px; display: block; color: #17352f; }
   .brand { min-width: 0; flex: 1; }
   .brand h1 {
-    margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em;
-    font-family: var(--font-sans);
+    margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2;
   }
   .brand p {
-    margin: 1px 0 0; font-size: 12px; color: var(--ink-2); font-weight: 600;
+    margin: 2px 0 0; font-size: 12px; color: var(--ink-3); font-weight: 600;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .icon-btn {
@@ -89,285 +96,313 @@
   }
   .icon-btn:active { transform: scale(0.96); }
 
-  /* ---------- layout ---------- */
-  .layout { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 900px) {
-    .layout { grid-template-columns: 1.02fr 1fr; align-items: start; gap: 14px; }
-  }
-  .col { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-
+  /* ---------- cards ---------- */
+  .view { display: flex; flex-direction: column; gap: 10px; }
+  .view[hidden] { display: none; }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    min-width: 0;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0;
   }
-  .card-pad { padding: 15px 16px 16px; }
 
-  .c-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .c-eyebrow {
-    font-family: var(--font-label); font-weight: 700; font-size: 12px;
-    letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-3);
-  }
-  .c-badge {
-    font-size: 11px; font-weight: 700; color: var(--ink-2);
-    background: var(--surface-2); border-radius: 999px; padding: 3px 8px;
-  }
-  .c-note { margin: 6px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.45; }
-
-  /* ---------- gauge / hero ---------- */
-  .gauge {
+  /* ---------- hero: odometer + gauge (mint emerald) ---------- */
+  .hero {
     position: relative; overflow: hidden;
+    padding: 15px 16px 13px;
     background: linear-gradient(145deg, #0f766e 0%, #0d9488 58%, #14b8a6 100%);
-    color: var(--on-navy);
-    border-radius: var(--radius);
-    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.22);
-    padding: 16px 16px 14px;
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 12px 26px -14px rgba(15, 118, 110, 0.75);
   }
-  .gauge::after {
-    content: ""; position: absolute; width: 230px; height: 230px; right: -80px; top: -120px;
-    background: radial-gradient(circle, rgba(253, 224, 71, 0.25), rgba(253, 224, 71, 0) 70%);
+  .hero::after {
+    content: ""; position: absolute; width: 220px; height: 220px; right: -80px; top: -120px;
+    background: radial-gradient(circle, rgba(253, 224, 71, 0.22), rgba(253, 224, 71, 0) 70%);
     pointer-events: none;
   }
-  .g-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
-  .g-eyebrow {
-    display: block; font-family: var(--font-label); font-size: 12px; font-weight: 700;
-    letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.86); text-transform: uppercase;
+  .hero > * { position: relative; z-index: 1; }
+  .hero-top { display: flex; align-items: flex-start; gap: 8px; }
+  .hero-left { flex: 1; min-width: 0; }
+  .h-label { font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, 0.82); letter-spacing: -0.01em; }
+  .odo { display: flex; align-items: baseline; gap: 5px; margin-top: 2px; }
+  .odo-num {
+    font-family: var(--font-odo); font-size: 35px; line-height: 1.12; font-weight: 700;
+    letter-spacing: 0.005em; color: #ffffff; font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 2px rgba(6, 60, 54, 0.18);
   }
-  .g-sub { display: block; font-size: 11.5px; color: rgba(255, 255, 255, 0.82); margin-top: 2px; }
-  .g-link {
-    border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14);
-    color: #ffffff; border-radius: 999px; padding: 6px 11px;
-    font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  .odo-num .cm { font-family: var(--font-num); font-size: 25px; color: rgba(255, 255, 255, 0.72); }
+  .odo-unit { font-size: 12px; font-weight: 800; color: rgba(255, 255, 255, 0.88); letter-spacing: 0.02em; }
+  .odo-sub {
+    margin: 5px 0 0; font-size: 11.5px; color: rgba(255, 255, 255, 0.82); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .g-link:active { background: rgba(255, 255, 255, 0.24); }
+  .gauge-wrap { flex: none; width: 122px; margin-top: -2px; }
+  .gauge { width: 100%; height: auto; display: block; }
+  .g-base { fill: none; stroke: rgba(255, 255, 255, 0.22); stroke-width: 9; stroke-linecap: round; }
+  .g-val { fill: none; stroke: #fef08a; stroke-width: 9; stroke-linecap: round; }
+  .g-tick { fill: none; stroke: rgba(255, 255, 255, 0.42); stroke-width: 1.5; stroke-linecap: round; }
+  .g-needle line { stroke: #ffffff; stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 1px 1px rgba(6, 60, 54, 0.3)); }
+  .g-cap { fill: #fef08a; stroke: rgba(255, 255, 255, 0.9); stroke-width: 2; }
+  .g-read { margin-top: -10px; text-align: center; }
+  .g-read b {
+    display: block; font-family: var(--font-num); font-size: 18px; font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.1; color: #ffffff;
+  }
+  .g-read span { display: block; font-size: 10px; font-weight: 700; color: rgba(255, 255, 255, 0.8); margin-top: 1px; }
 
-  .odo { display: flex; align-items: flex-end; gap: 7px; margin: 13px 0 2px; position: relative; z-index: 1; }
-  .odo-nums { display: flex; align-items: flex-end; gap: 3px; font-family: var(--font-num); }
-  .od {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 27px; height: 44px; padding: 0 3px; border-radius: 7px;
-    background: rgba(255, 255, 255, 0.16);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    font-size: 28px; font-weight: 700; letter-spacing: 0;
-    color: #fef08a; font-variant-numeric: tabular-nums;
+  .c-line { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.24); }
+  .c-bar { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+  .c-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #fef08a, #ffffff); }
+  .c-bar i.warn { background: linear-gradient(90deg, #fde047, #ffffff); }
+  .c-bar i.over { background: linear-gradient(90deg, #fca5a5, #ffffff); }
+  .c-txt {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 8px;
+    font-size: 11.5px; color: rgba(255, 255, 255, 0.86); font-weight: 600; font-variant-numeric: tabular-nums;
   }
-  .odo-cm { font-family: var(--font-num); font-size: 20px; font-weight: 600; color: rgba(254, 240, 138, 0.72); padding: 0 1px 6px; }
-  .odo-unit { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.86); padding-bottom: 8px; }
-  .odo-max { font-family: var(--font-num); font-size: 12.5px; color: rgba(255, 255, 255, 0.86); padding-bottom: 9px; }
-
-  .road { position: relative; height: 36px; margin: 10px 0 2px; z-index: 1; }
-  .road-track {
-    position: absolute; left: 0; right: 0; top: 17px; height: 6px; border-radius: 3px;
-    background: rgba(255, 255, 255, 0.22); overflow: hidden;
+  .c-txt b { font-weight: 800; color: #ffffff; }
+  .c-txt .good b { color: #fef08a; }
+  .c-txt .warn b { color: #fde68a; }
+  .c-txt .over b { color: #fecaca; }
+  .c-empty {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: rgba(255, 255, 255, 0.9);
   }
-  .road-fill {
-    height: 100%; border-radius: 3px; width: 0;
-    background: linear-gradient(90deg, #fcd34d, #ffffff);
-    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .is-warn .road-fill { background: linear-gradient(90deg, #fde047, #ffffff); }
-  .is-over .road-fill { background: linear-gradient(90deg, #fca5a5, #ffffff); }
-  .road-car {
-    position: absolute; top: 0; width: 32px; height: 16px; margin-left: -16px;
-    color: #ffffff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
-    transition: left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .road-car svg { width: 32px; height: 16px; display: block; }
-  .road-flag { position: absolute; right: -3px; top: 3px; width: 12px; height: 16px; color: rgba(255, 255, 255, 0.72); }
-  .road-flag svg { width: 12px; height: 16px; display: block; }
-
-  .g-meta {
-    display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
-    font-family: var(--font-num); font-size: 11.5px; color: rgba(255, 255, 255, 0.86);
-    position: relative; z-index: 1;
-  }
-  .g-meta b { font-weight: 700; color: #ffffff; }
-  .gstats {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.2);
-    position: relative; z-index: 1;
-  }
-  .gstat { padding: 0 9px; border-left: 1px solid rgba(255, 255, 255, 0.16); min-width: 0; }
-  .gstat:first-child { border-left: none; padding-left: 0; }
-  .gstat:last-child { padding-right: 0; }
-  .gs-k { display: block; font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, 0.84); white-space: nowrap; }
-  .gs-v {
-    display: block; font-family: var(--font-num); font-size: 16px; font-weight: 700;
-    margin-top: 3px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .gs-v small { font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; color: rgba(255, 255, 255, 0.84); margin-left: 2px; }
-  .gs-v.warn { color: #fef08a; }
-  .gs-v.over { color: #fecaca; }
-  .gs-v.good { color: #bbf7d0; }
-  .gs-s { display: block; font-size: 10px; color: rgba(255, 255, 255, 0.78); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .g-empty { position: relative; z-index: 1; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-  .g-empty p { margin: 0 0 10px; font-size: 12.5px; color: rgba(255, 255, 255, 0.92); line-height: 1.5; }
-  .btn-onNavy {
-    border: 1px solid rgba(255, 255, 255, 0.34); background: rgba(255, 255, 255, 0.16);
-    color: #ffffff; border-radius: 11px; height: 38px; padding: 0 14px;
-    font-size: 13px; font-weight: 700; cursor: pointer;
+  .c-empty button {
+    flex: none; border: 1px solid rgba(255, 255, 255, 0.34); border-radius: 10px; padding: 7px 11px;
+    background: rgba(255, 255, 255, 0.16); color: #ffffff;
+    font-size: 11.5px; font-weight: 800; cursor: pointer;
   }
 
-  .alert-strip {
-    display: flex; gap: 8px; align-items: flex-start;
-    margin-top: 11px; padding: 9px 11px; border-radius: 11px;
-    background: rgba(240, 138, 128, 0.14); border: 1px solid rgba(240, 138, 128, 0.3);
-    color: #ffd9d4; font-size: 12px; line-height: 1.4; position: relative; z-index: 1;
+  /* ---------- summary 2x2 ---------- */
+  .sum-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 14px 9px;
   }
+  .sum-title { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .period { display: flex; gap: 2px; padding: 3px; background: var(--surface-2); border-radius: 999px; }
+  .period button {
+    border: 0; border-radius: 999px; background: transparent; color: var(--ink-3);
+    height: 26px; padding: 0 11px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .period button.on { background: #fff; color: var(--brand-ink); box-shadow: 0 1px 3px rgba(16, 49, 44, 0.14); }
+  .grid2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--line); border-top: 1px solid var(--line);
+  }
+  .cell { background: #fff; padding: 10px 14px 11px; min-width: 0; }
+  .cell .k { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+  .cell .v {
+    display: block; margin-top: 4px; font-size: 20px; font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.2; font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .cell .v span { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-left: 2px; letter-spacing: 0; }
+  .cell .s {
+    display: block; margin-top: 3px; font-size: 11px; color: var(--ink-3); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ratio { padding: 10px 14px 12px; }
+  .r-bar { display: flex; height: 8px; border-radius: 5px; overflow: hidden; background: var(--surface-3); }
+  .r-bar span { display: block; height: 100%; }
+  .r-legend {
+    display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 9px;
+    font-size: 11px; color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .lg-i { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .lg-i i { width: 7px; height: 7px; border-radius: 2px; flex: none; }
+  .lg-i b { font-weight: 800; color: var(--ink); }
+  .r-empty { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
 
-  /* ---------- spend ---------- */
-  .spend-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .big-won { font-family: var(--font-num); font-size: 25px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
-  .big-won .unit { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--ink-2); margin-left: 2px; }
-  .bar { display: flex; height: 9px; border-radius: 5px; overflow: hidden; background: var(--surface-2); margin-top: 12px; }
-  .bar-seg { height: 100%; display: block; }
-  .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin-top: 12px; }
-  @media (max-width: 350px) { .lg { grid-template-columns: 1fr; } }
-  .lg-item { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; align-items: center; gap: 7px; min-width: 0; }
-  .lg-dot { width: 8px; height: 8px; border-radius: 2.5px; }
-  .lg-name { font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lg-val { font-family: var(--font-num); font-size: 12px; font-weight: 700; text-align: right; white-space: nowrap; }
-  .lg-val .pct { font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; color: var(--ink-3); margin-left: 4px; }
-  .lg-item.zero .lg-val { color: var(--ink-3); font-weight: 600; }
-  .spend-empty { padding: 14px 0 4px; text-align: center; }
-  .spend-empty p { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-2); }
-
-  /* ---------- fuel ---------- */
-  .fuel-main { display: flex; align-items: baseline; gap: 5px; margin-top: 2px; }
-  .fuel-num { font-family: var(--font-num); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
-  .fuel-main .unit { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
-  .fuel-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line); }
-  .fr-k { display: block; font-size: 11px; font-weight: 700; color: var(--ink-3); }
-  .fr-v { display: block; font-family: var(--font-num); font-size: 15px; font-weight: 700; margin-top: 2px; }
-  .fr-v small { font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; color: var(--ink-3); }
-
-  /* ---------- service ---------- */
-  .sv-rows { display: flex; flex-direction: column; }
-  .sv-row { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-top: 1px solid var(--line); }
-  .sv-row:first-child { border-top: none; }
-  .sv-name { font-size: 13px; font-weight: 700; min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sv-meta { font-family: var(--font-num); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
-  .sv-pill { font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
-  .sv-pill.ok { color: var(--green); background: var(--green-soft); }
-  .sv-pill.soon { color: var(--amber); background: var(--amber-soft); }
-  .sv-pill.due { color: var(--red); background: var(--red-soft); }
-  .sv-pill.none { color: var(--ink-3); background: var(--surface-2); }
+  /* ---------- next service ---------- */
+  .svc-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 12px 14px 0;
+  }
+  .svc-head b { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+  .svc-head .right { display: inline-flex; align-items: center; gap: 8px; }
+  .svc-cur { font-size: 11px; color: var(--ink-3); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .link-btn {
+    border: 0; background: transparent; color: var(--brand); padding: 4px 0 4px 4px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .svc-alert {
+    display: flex; gap: 7px; align-items: flex-start;
+    margin: 9px 14px 0; padding: 9px 11px; border-radius: 12px;
+    background: var(--red-soft); color: #8d2c24; font-size: 11.5px; font-weight: 700; line-height: 1.4;
+  }
+  .sv-row { display: flex; align-items: center; gap: 9px; padding: 9px 14px; border-top: 1px solid var(--line); }
+  .sv-row:first-of-type { border-top: none; }
+  .sv-list { margin-top: 9px; border-top: 1px solid var(--line); }
+  .sv-main { flex: 1; min-width: 0; }
+  .sv-name { display: block; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sv-name em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--ink-3); margin-left: 5px; }
+  .sv-sub { display: block; font-size: 11px; color: var(--ink-3); font-weight: 600; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .sv-side { flex: none; display: inline-flex; align-items: center; gap: 7px; }
+  .sv-side.col { flex-direction: column; align-items: flex-end; gap: 4px; }
+  .sv-left { font-size: 11px; color: var(--ink-3); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .badge {
+    font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 4px 8px;
+    white-space: nowrap; flex: none;
+  }
+  .badge.due { background: #fbe1de; color: #9d2f26; }
+  .badge.soon { background: #fbf0d7; color: #92600f; }
+  .badge.ok { background: var(--brand-soft); color: var(--brand-ink); }
+  .badge.none { background: var(--surface-2); color: var(--ink-3); }
+  .svc-empty { padding: 12px 14px 14px; }
+  .svc-empty p { margin: 0 0 9px; font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+  .svc-empty .btn { height: 38px; font-size: 12.5px; }
 
   /* ---------- list ---------- */
-  .list-card { padding: 13px 0 4px; }
-  .list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px 10px; }
+  .list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 10px; }
   .month-nav { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .nav-btn {
-    width: 34px; height: 34px; flex: none; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--ink-2); cursor: pointer; font-size: 12px;
+    width: 32px; height: 32px; flex: none; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink-2); cursor: pointer; font-size: 11px;
     display: inline-flex; align-items: center; justify-content: center;
   }
   .nav-btn:active { background: var(--surface-2); }
-  .month-mid { min-width: 0; }
-  .month-mid b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+  .month-mid { min-width: 0; line-height: 1.15; }
+  .month-mid b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
   .month-mid span { display: block; font-size: 11px; color: var(--ink-3); font-weight: 600; }
   .add-mini {
-    flex: none; height: 34px; padding: 0 11px; border-radius: 10px; cursor: pointer;
-    border: 1px solid var(--ink); background: var(--ink); color: var(--surface);
-    font-size: 12.5px; font-weight: 800; white-space: nowrap;
+    flex: none; height: 32px; padding: 0 11px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--brand); background: var(--brand); color: #fff;
+    font-size: 12px; font-weight: 800; white-space: nowrap;
   }
-  .add-mini:active { opacity: 0.85; }
+  .add-mini:active { opacity: 0.86; }
   .filter-row {
-    display: flex; gap: 6px; overflow-x: auto; padding: 0 14px 11px;
-    scrollbar-width: none; -ms-overflow-style: none;
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 11px;
   }
-  .filter-row::-webkit-scrollbar { display: none; }
   .chip {
-    flex: none; border: 1px solid var(--line-strong); background: var(--surface);
-    color: var(--ink-2); border-radius: 999px; padding: 7px 11px; font-size: 12.5px;
-    font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    flex: none; border: 1px solid var(--line-2); background: var(--surface);
+    color: var(--ink-2); border-radius: 999px; padding: 6px 11px; font-size: 12px;
+    font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   }
-  .chip.on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
-  .chip .cnt { font-family: var(--font-num); font-size: 10.5px; opacity: 0.7; }
+  .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .chip .cnt { font-family: var(--font-num); font-size: 10px; opacity: 0.72; }
 
-  .day { padding: 0 0 2px; }
+  .day { border-top: 1px solid var(--line); }
   .day-head {
     display: flex; justify-content: space-between; align-items: baseline;
-    padding: 11px 16px 6px; font-size: 11px; font-weight: 700; color: var(--ink-3);
-    background: var(--surface);
+    padding: 10px 15px 4px; font-size: 11px; font-weight: 700; color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
   }
-  .day-head span:last-child { font-family: var(--font-num); }
   .entry {
-    display: flex; align-items: center; gap: 11px; width: 100%;
-    padding: 10px 16px 11px; border: 0; border-top: 1px solid var(--line);
-    background: var(--surface); text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 9px 15px 10px; border: 0; background: var(--surface); text-align: left; cursor: pointer;
   }
   .entry:active { background: var(--surface-2); }
-  .day-head + .entry { border-top: none; }
+  .day + .day .day-head { border-top: none; }
   .eic {
-    width: 36px; height: 36px; flex: none; border-radius: 11px; font-size: 15px;
+    width: 34px; height: 34px; flex: none; border-radius: 11px; font-size: 14px;
     display: inline-flex; align-items: center; justify-content: center;
   }
   .emain { flex: 1; min-width: 0; display: block; }
-  .etitle { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .etitle em { font-style: normal; font-weight: 600; color: var(--ink-2); font-size: 12.5px; }
+  .etitle { display: block; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .etitle em { font-style: normal; font-weight: 600; color: var(--ink-2); font-size: 12px; }
   .esub {
     display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .esub .eff { font-family: var(--font-num); color: var(--amber); font-weight: 700; }
-  .eamt { font-family: var(--font-num); font-size: 14.5px; font-weight: 700; white-space: nowrap; }
-  .eamt .w { font-family: var(--font-sans); font-size: 11px; font-weight: 600; color: var(--ink-3); margin-left: 1px; }
+  .eamt { font-family: var(--font-num); font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .eamt .w { font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; color: var(--ink-3); margin-left: 1px; }
 
-  .empty-list { padding: 26px 20px 30px; text-align: center; }
-  .empty-list .ic { font-size: 26px; opacity: 0.75; }
+  .empty-list { padding: 28px 20px 30px; text-align: center; }
+  .empty-list .ic { font-size: 26px; opacity: 0.8; }
   .empty-list p { margin: 8px 0 14px; font-size: 13px; color: var(--ink-2); }
+
+  /* ---------- maint tab ---------- */
+  .m-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 14px 4px; }
+  .m-head b { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .m-head span { font-size: 11px; color: var(--ink-3); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .m-note { margin: 10px 14px 14px; font-size: 11px; color: var(--ink-3); line-height: 1.5; }
+  .kv { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .kv:last-of-type { border-bottom: 0; }
+  .kv dt { margin: 0; color: var(--ink-3); font-weight: 600; }
+  .kv dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv dd.em { color: var(--brand); }
+  .kv dd.warn { color: #9a6412; }
+  .kv dd.over { color: var(--red); }
+  .dl-wrap { padding: 2px 14px 12px; }
+  .dl-wrap dl { margin: 0; }
+  .m-pad { padding: 0 14px 14px; }
+  .m-cta { margin: 4px 14px 14px; display: flex; gap: 8px; }
+  .m-cta .btn { flex: 1; }
+
+  /* ---------- bottom tab bar + fab ---------- */
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    display: flex; align-items: center; gap: 2px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .tab {
+    flex: 1; min-width: 0; height: 52px; border: 0; border-radius: 14px; background: transparent;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    color: var(--ink-3); font-size: 11px; font-weight: 800; cursor: pointer; padding: 0;
+  }
+  .tab .tab-ic { font-size: 18px; line-height: 1.15; }
+  .tab.on { background: var(--brand-soft); color: var(--brand-ink); }
+  .tab-add {
+    flex: none; width: 54px; height: 46px; border: 0; border-radius: 14px; cursor: pointer;
+    background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; gap: 0;
+    box-shadow: 0 8px 18px -8px rgba(15, 118, 110, 0.7);
+  }
+  .tab-add .plus { font-size: 20px; font-weight: 500; line-height: 1; margin-top: -3px; }
+  .tab-add:active { transform: scale(0.96); }
+  @media (min-width: 760px) {
+    .tabbar {
+      left: 50%; right: auto; transform: translateX(-50%);
+      width: 520px; bottom: 14px; border: 1px solid var(--line); border-radius: 22px;
+      padding: 8px; box-shadow: var(--shadow);
+    }
+    .app { padding-bottom: 150px; }
+  }
+  @media (min-width: 860px) {
+    .view { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    #view-home { grid-template-columns: 1.06fr 1fr; align-items: start; }
+    #view-home .hero { grid-column: 1 / -1; }
+    #view-home .sum-card { grid-column: 1; }
+    #view-home .svc-card { grid-column: 2; }
+    #view-maint { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 10px); z-index: 80;
+    background: #14332d; color: #f2faf8; font-size: 13px; font-weight: 600;
+    padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s; max-width: 86vw; text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   /* ---------- buttons ---------- */
   .btn {
-    height: 48px; padding: 0 18px; border-radius: 13px; border: 1px solid transparent;
-    font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex;
+    height: 46px; padding: 0 18px; border-radius: 13px; border: 1px solid transparent;
+    font-size: 14.5px; font-weight: 800; cursor: pointer; display: inline-flex;
     align-items: center; justify-content: center; gap: 6px;
   }
-  .btn.primary { background: var(--btn-bg); color: var(--btn-fg); }
-  .btn.ghost { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.ghost { background: transparent; border-color: var(--line-2); color: var(--ink); }
   .btn.danger { background: var(--red); color: #fff; }
-  .btn.sm { height: 40px; font-size: 13.5px; padding: 0 14px; border-radius: 11px; }
+  .btn.sm { height: 38px; font-size: 12.5px; padding: 0 13px; border-radius: 11px; }
   .btn:active { transform: scale(0.985); }
   .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn-row .btn { flex: 1; min-width: 130px; }
 
-  .fab {
-    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
-    z-index: 40; height: 52px; padding: 0 20px 0 17px; border-radius: 26px; border: 0;
-    background: var(--btn-bg); color: var(--btn-fg); font-size: 15px; font-weight: 800;
-    display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
-    box-shadow: 0 8px 22px rgba(20, 29, 42, 0.28);
-  }
-  .fab .plus { font-size: 20px; font-weight: 600; line-height: 1; margin-top: -2px; }
-  .fab:active { transform: scale(0.97); }
-  @media (min-width: 700px) { .fab { right: calc(50% - 520px + 16px); } }
-
-  .toast {
-    position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 10px); z-index: 80;
-    background: #1e293b; color: #f7f4ec; font-size: 13px; font-weight: 600;
-    padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
-    transition: opacity 0.2s, transform 0.2s; max-width: 86vw; text-align: center;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
   /* ---------- sheets ---------- */
   .sheet { position: fixed; inset: 0; z-index: 60; display: none; }
   .sheet.open { display: block; }
-  .sheet-backdrop {
-    position: absolute; inset: 0; background: rgba(14, 20, 28, 0.44);
-    backdrop-filter: blur(2px);
-  }
+  .sheet-backdrop { position: absolute; inset: 0; background: rgba(12, 34, 30, 0.42); backdrop-filter: blur(2px); }
   .sheet-panel {
     position: absolute; left: 0; right: 0; bottom: 0;
     background: var(--surface); border-radius: 22px 22px 0 0;
     max-height: 92vh; display: flex; flex-direction: column;
-    box-shadow: 0 -10px 40px rgba(10, 16, 24, 0.28);
+    box-shadow: 0 -10px 40px rgba(10, 30, 26, 0.24);
     padding-bottom: env(safe-area-inset-bottom);
     animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -375,15 +410,11 @@
   @media (min-width: 760px) {
     .sheet-panel {
       left: 50%; right: auto; width: 560px; margin-left: -280px;
-      bottom: auto; top: 7vh; max-height: 86vh; border-radius: 20px;
-      padding-bottom: 0;
+      bottom: auto; top: 7vh; max-height: 86vh; border-radius: 20px; padding-bottom: 0;
     }
     @keyframes sheet-in { from { transform: translateY(12px); opacity: 0.5; } to { transform: none; opacity: 1; } }
   }
-  .sheet-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 16px 18px 10px; flex: none;
-  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px 10px; flex: none; }
   .sheet-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
   .sheet-x {
     width: 34px; height: 34px; border-radius: 10px; border: 0; background: var(--surface-2);
@@ -391,31 +422,26 @@
     align-items: center; justify-content: center; flex: none;
   }
   .sheet-body { overflow-y: auto; padding: 2px 18px 14px; -webkit-overflow-scrolling: touch; flex: 1 1 auto; }
-  .sheet-foot {
-    display: flex; gap: 8px; padding: 10px 18px 14px; flex: none;
-    border-top: 1px solid var(--line); background: var(--surface);
-  }
+  .sheet-foot { display: flex; gap: 8px; padding: 10px 18px 14px; flex: none; border-top: 1px solid var(--line); background: var(--surface); }
   .sheet-foot .btn { flex: 1; }
-  .sheet-grip { width: 38px; height: 4px; border-radius: 2px; background: var(--line-strong); margin: 8px auto 0; flex: none; }
+  .sheet-grip { width: 38px; height: 4px; border-radius: 2px; background: var(--line-2); margin: 8px auto 0; flex: none; }
 
   /* ---------- forms ---------- */
   .field { margin: 0 0 13px; }
   .field > label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   input[type="date"], input[type="text"], input[type="number"], select {
-    width: 100%; height: 47px; padding: 0 12px; border-radius: 12px;
-    border: 1px solid var(--line-strong); background: var(--surface-2);
+    width: 100%; height: 46px; padding: 0 12px; border-radius: 12px;
+    border: 1px solid var(--line-2); background: var(--surface-2);
     color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 600;
     -webkit-appearance: none; appearance: none;
   }
   input[type="date"] { display: flex; align-items: center; }
   select {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5l5-5' fill='none' stroke='%238b929d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    padding-right: 38px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5l5-5' fill='none' stroke='%237d938e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px;
   }
-  input:focus, select:focus { outline: 2px solid var(--amber); outline-offset: 1px; border-color: transparent; }
+  input:focus, select:focus { outline: 2px solid var(--brand-3); outline-offset: 1px; border-color: transparent; }
   input::placeholder { color: var(--ink-3); font-weight: 500; }
   .uw { position: relative; }
   .uw input { padding-right: 52px; }
@@ -432,48 +458,38 @@
   }
   .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .dyn[hidden] { display: none; }
-
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chips .chip { font-size: 12.5px; padding: 8px 12px; }
-
   .preview {
     margin-top: 10px; border-radius: 12px; padding: 11px 12px;
-    background: var(--amber-soft); border: 1px solid rgba(180, 116, 26, 0.22);
-    display: none;
+    background: var(--brand-soft); border: 1px solid rgba(15, 118, 110, 0.16); display: none;
   }
   .preview.show { display: block; }
   .pv-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
   .pv-row + .pv-row { margin-top: 4px; }
   .pv-row b { font-family: var(--font-num); color: var(--ink); }
-  .pv-row b.hl { color: var(--amber); }
+  .pv-row b.hl { color: var(--brand); }
   .pv-warn { font-size: 12px; color: var(--red); line-height: 1.4; }
 
   /* ---------- settings ---------- */
   .seg { display: flex; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 12px; }
-  .seg-btn {
-    flex: 1; height: 36px; border: 0; border-radius: 9px; background: transparent;
-    color: var(--ink-2); font-size: 12.5px; font-weight: 700; cursor: pointer;
-  }
-  .seg-btn.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(20, 29, 42, 0.12); }
+  .seg-btn { flex: 1; height: 36px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .seg-btn.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(16, 49, 44, 0.12); }
   .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .preset {
-    border: 1px dashed var(--line-strong); background: transparent; color: var(--ink-2);
+    border: 1px dashed var(--line-2); background: transparent; color: var(--ink-2);
     border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
   }
   .preset:active { background: var(--surface-2); }
-
   .backup-box { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: var(--surface-2); }
   .backup-box textarea {
     width: 100%; min-height: 84px; margin-top: 9px; padding: 10px 11px; border-radius: 10px;
-    border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
     font-family: var(--font-num); font-size: 11px; line-height: 1.4; resize: vertical;
   }
-  .backup-box textarea:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+  .backup-box textarea:focus { outline: 2px solid var(--brand-3); outline-offset: 1px; }
   .backup-note { margin: 9px 0 0; font-size: 11px; color: var(--ink-3); line-height: 1.5; }
-  .import-confirm {
-    margin-top: 10px; border-radius: 12px; padding: 11px 12px;
-    background: var(--red-soft); border: 1px solid rgba(180, 69, 60, 0.24);
-  }
+  .import-confirm { margin-top: 10px; border-radius: 12px; padding: 11px 12px; background: var(--red-soft); border: 1px solid rgba(180, 57, 47, 0.22); }
   .import-confirm[hidden] { display: none; }
   .import-confirm p { margin: 0 0 9px; font-size: 12px; color: var(--ink); line-height: 1.45; }
   .import-confirm .btn { flex: 1; }
@@ -493,17 +509,18 @@
     color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px;
   }
 
-  @media (max-width: 380px) {
-    .od { min-width: 22px; height: 38px; font-size: 22px; padding: 0 2px; border-radius: 6px; }
-    .odo-cm { font-size: 16px; padding-bottom: 5px; }
-    .odo { gap: 5px; }
-    .gs-v { font-size: 13.5px; }
-    .gs-s { font-size: 9px; }
-    .gstat { padding: 0 6px; }
-    .g-eyebrow { font-size: 11px; }
-    .big-won { font-size: 22px; }
-    .fuel-num { font-size: 26px; }
-    .icon-btn { width: 40px; height: 40px; }
+  @media (max-width: 359px) {
+    .app { padding-left: 11px; padding-right: 11px; }
+    .odo-num { font-size: 29px; }
+    .odo-num .cm { font-size: 21px; }
+    .gauge-wrap { width: 104px; }
+    .cell { padding: 10px 11px 11px; }
+    .cell .v { font-size: 17px; }
+    .cell .v span { font-size: 11px; }
+    .badge { font-size: 10px; padding: 3px 7px; }
+    .sv-name { font-size: 12.5px; }
+    .brand h1 { font-size: 18px; }
+    .thumbnail { display: none; }
   }
 
   .sr-only {
@@ -526,37 +543,35 @@
 <body>
 <div class="app" id="app">
   <header class="topbar">
-    <div class="badge" aria-hidden="true">
-      <svg viewBox="0 0 44 22"><path d="M3.6 14.4c0-1.7.9-2.9 2.5-3.3l3.4-.8 3.6-4.2c.5-.6 1.3-.9 2-.9h8.2c.8 0 1.5.3 2 1l3.5 4.1 4.4 1.1c1.6.4 2.7 1.8 2.7 3.4v.9c0 .6-.5 1.1-1.1 1.1H4.7c-.6 0-1.1-.5-1.1-1.1v-.3z" fill="currentColor"/><path d="M15.6 9.4l2.2-2.6h3.4v2.6z" fill="#1b2534"/><circle cx="12.6" cy="16.6" r="3.2" fill="#0e1723" stroke="currentColor" stroke-width="1.8"/><circle cx="31.4" cy="16.6" r="3.2" fill="#0e1723" stroke="currentColor" stroke-width="1.8"/></svg>
+    <div class="plate" aria-hidden="true">
+      <svg viewBox="0 0 44 22"><path d="M3.6 14.4c0-1.7.9-2.9 2.5-3.3l3.4-.8 3.6-4.2c.5-.6 1.3-.9 2-.9h8.2c.8 0 1.5.3 2 1l3.5 4.1 4.4 1.1c1.6.4 2.7 1.8 2.7 3.4v.9c0 .6-.5 1.1-1.1 1.1H4.7c-.6 0-1.1-.5-1.1-1.1v-.3z" fill="currentColor"/><path d="M15.6 9.4l2.2-2.6h3.4v2.6z" fill="#ffffff"/><path d="M23.4 9.4V6.8h2.6l2.1 2.6z" fill="#ffffff"/><circle cx="12.6" cy="16.6" r="3.2" fill="#ffffff" stroke="currentColor" stroke-width="1.6"/><circle cx="31.4" cy="16.6" r="3.2" fill="#ffffff" stroke="currentColor" stroke-width="1.6"/></svg>
     </div>
     <div class="brand">
       <h1>차계부</h1>
       <p id="car-name">싼타페 MX5 · 휘발유</p>
     </div>
-    <button class="icon-btn" data-act="open-settings" aria-label="설정">⚙</button>
+    <button class="icon-btn" data-act="open-settings" aria-label="설정">⚙️</button>
   </header>
 
-  <main class="layout">
-    <div class="col">
-      <section class="gauge" aria-label="누적 주행거리와 약정 진행률">
+  <main>
+    <!-- ================= 홈 ================= -->
+    <section class="view" id="view-home" aria-label="한눈에 보는 대시보드">
+      <section class="card hero" aria-label="누적 주행거리와 연비">
         <div id="hero-body"></div>
       </section>
 
-      <section class="card card-pad" aria-label="유지비">
+      <section class="card sum-card" aria-label="요약">
         <div id="spend-body"></div>
       </section>
 
-      <section class="card card-pad" aria-label="연비">
-        <div id="fuel-body"></div>
-      </section>
-
-      <section class="card card-pad" aria-label="소모품 교체 시기">
+      <section class="card svc-card" aria-label="다음 정비">
         <div id="service-body"></div>
       </section>
-    </div>
+    </section>
 
-    <div class="col">
-      <section class="card list-card" aria-label="기록 내역">
+    <!-- ================= 내역 ================= -->
+    <section class="view" id="view-list" aria-label="기록 내역" hidden>
+      <section class="card">
         <div class="list-head">
           <div class="month-nav">
             <button class="nav-btn" data-act="month" data-delta="-1" aria-label="이전 달">◀</button>
@@ -571,11 +586,35 @@
         <div class="filter-row" id="filter-row"></div>
         <div id="entries-body"></div>
       </section>
-    </div>
+    </section>
+
+    <!-- ================= 정비·약정 ================= -->
+    <section class="view" id="view-maint" aria-label="정비와 약정 주행거리" hidden>
+      <section class="card">
+        <div id="maint-body"></div>
+      </section>
+      <section class="card">
+        <div id="contract-body"></div>
+      </section>
+    </section>
   </main>
 </div>
 
-<button class="fab" data-act="open-entry"><span class="plus">+</span>기록 추가</button>
+<nav class="tabbar" role="tablist" aria-label="화면 이동">
+  <button class="tab on" id="tab-home" data-act="tab" data-tab="home" role="tab" aria-selected="true">
+    <span class="tab-ic">🏠</span><span>홈</span>
+  </button>
+  <button class="tab" id="tab-list" data-act="tab" data-tab="list" role="tab" aria-selected="false">
+    <span class="tab-ic">📋</span><span>내역</span>
+  </button>
+  <button class="tab-add" id="tab-add" data-act="open-entry" aria-label="기록 추가">
+    <span class="plus">+</span><span>기록</span>
+  </button>
+  <button class="tab" id="tab-maint" data-act="tab" data-tab="maint" role="tab" aria-selected="false">
+    <span class="tab-ic">🔧</span><span>정비·약정</span>
+  </button>
+</nav>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- 기록 추가/수정 -->
@@ -835,6 +874,12 @@
   var CAT_MAP = {};
   CATS.forEach(function (c) { CAT_MAP[c.id] = c; });
 
+  /* 탭 색은 CSS 변수 이름 대신 실제 색을 써서 SVG·막대 어디서나 같은 색이 나오게 한다 */
+  var CAT_HEX = {
+    fuel: '#0d9488', service: '#d99a2b', wash: '#4f86d6',
+    toll: '#8a76c4', etc: '#9aa7ad'
+  };
+
   var SERVICE_ITEMS = [
     { name: '엔진오일',    km: 10000 },
     { name: '에어컨필터',  km: 12000 },
@@ -843,6 +888,7 @@
     { name: '타이어',      km: 45000 },
     { name: '배터리',      km: 60000 }
   ];
+  var SOON_KM = 3000;
 
   var DEFAULT_SETTINGS = {
     vehicle: '싼타페 MX5',
@@ -946,7 +992,14 @@
     var p = String(mk).split('-');
     return Number(p[1]) + '월';
   }
+  function fmtDateDot(k) {
+    if (!k) return '';
+    var p = String(k).split('-');
+    if (p.length < 3) return k;
+    return p[0].slice(2) + '.' + p[1] + '.' + p[2];
+  }
   function catOf(id) { return CAT_MAP[id] || CAT_MAP.etc; }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
   /* ------------------------------------------------------------------ *
    *  저장
@@ -1165,6 +1218,67 @@
     return hits[0];
   }
 
+  /* 소모품 6종의 교체 시기 상태 */
+  function serviceStatuses(entries, cur) {
+    return SERVICE_ITEMS.map(function (it) {
+      var last = latestService(entries, it.name);
+      var lastOdo = last ? num(last.odo) : null;
+      var st = {
+        name: it.name, cycle: it.km, last: last, lastOdo: lastOdo,
+        left: null, status: 'none', label: '기록 없음', sub: ''
+      };
+      if (last) {
+        if (lastOdo !== null) {
+          var left = lastOdo + it.km - cur;
+          st.left = left;
+          st.sub = '마지막 ' + nf(lastOdo) + 'km';
+          if (left <= 0) { st.status = 'due'; st.label = '교체 필요'; }
+          else if (left <= SOON_KM) { st.status = 'soon'; st.label = '점검 임박'; }
+          else { st.status = 'ok'; st.label = '양호'; }
+        } else {
+          st.status = 'ok';
+          st.label = '기록됨';
+          st.sub = fmtDay(last.date);
+        }
+      }
+      return st;
+    });
+  }
+
+  /* 선택한 기간(전체/이번 달)의 요약 숫자 */
+  function periodSummary(period) {
+    var mk = todayKey().slice(0, 7);
+    var month = period === 'month';
+    var list = month
+      ? state.entries.filter(function (e) { return monthKeyOf(e.date) === mk; })
+      : state.entries;
+    var fuels = list.filter(function (e) { return e.cat === 'fuel'; });
+    var byCat = {};
+    CATS.forEach(function (c) { byCat[c.id] = 0; });
+    var total = 0, fuelTotal = 0, liters = 0;
+    list.forEach(function (e) {
+      var a = nz(e.amount);
+      byCat[e.cat] = (byCat[e.cat] || 0) + a;
+      total += a;
+      if (e.cat === 'fuel') {
+        fuelTotal += a;
+        liters += nz(e.liters);
+      }
+    });
+    var ivs = (state._intervals || []).filter(function (x) {
+      return !month || monthKeyOf(x.date) === mk;
+    });
+    var dist = 0, ivL = 0;
+    ivs.forEach(function (x) { dist += x.dist; ivL += x.liters; });
+    return {
+      list: list, byCat: byCat, total: total, count: list.length,
+      fuelTotal: fuelTotal, fuelCount: fuels.length, liters: liters,
+      avgPrice: liters > 0 ? fuelTotal / liters : null,
+      dist: dist, avg: ivL > 0 ? dist / ivL : null,
+      other: total - fuelTotal
+    };
+  }
+
   /* ------------------------------------------------------------------ *
    *  상태
    * ------------------------------------------------------------------ */
@@ -1173,6 +1287,8 @@
     entries: [],
     month: '',
     filter: 'all',
+    tab: 'home',
+    period: 'all',
     formCat: 'fuel',
     formItem: '',
     editingId: null,
@@ -1195,190 +1311,298 @@
   }
 
   /* ------------------------------------------------------------------ *
-   *  렌더링
+   *  홈 ① 계기판 + 연비 게이지
    * ------------------------------------------------------------------ */
-  var CAR_SVG = '<svg viewBox="0 0 44 22" aria-hidden="true">' +
-    '<path d="M3.6 14.4c0-1.7.9-2.9 2.5-3.3l3.4-.8 3.6-4.2c.5-.6 1.3-.9 2-.9h8.2c.8 0 1.5.3 2 1l3.5 4.1 4.4 1.1c1.6.4 2.7 1.8 2.7 3.4v.9c0 .6-.5 1.1-1.1 1.1H4.7c-.6 0-1.1-.5-1.1-1.1v-.3z" fill="currentColor"/>' +
-    '<path d="M15.6 9.4l2.2-2.6h3.4v2.6z" fill="#16202e"/>' +
-    '<path d="M23.4 9.4V6.8h2.6l2.1 2.6z" fill="#16202e"/>' +
-    '<circle cx="12.6" cy="16.6" r="3.2" fill="#0e1723" stroke="currentColor" stroke-width="1.8"/>' +
-    '<circle cx="31.4" cy="16.6" r="3.2" fill="#0e1723" stroke="currentColor" stroke-width="1.8"/></svg>';
+  var GAUGE_MAX = 25;
+  var GAUGE_LEN = Math.PI * 48;
 
-  var FLAG_SVG = '<svg viewBox="0 0 14 18" aria-hidden="true">' +
-    '<path d="M2.5 17.5V1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
-    '<path d="M3.2 2h9.4l-2.7 3.4 2.7 3.4H3.2z" fill="currentColor"/></svg>';
-
-  function odoCells(v) {
+  function odoHtml(v) {
     var s = nf(v);
     var out = '';
     for (var i = 0; i < s.length; i++) {
       var ch = s.charAt(i);
-      if (ch === ',' || ch === '-') out += '<span class="odo-cm">' + ch + '</span>';
-      else out += '<span class="od">' + ch + '</span>';
+      if (ch === ',' ) out += '<span class="cm">,</span>';
+      else if (ch === '-') out += '<span class="cm">-</span>';
+      else out += ch;
     }
     return out;
+  }
+
+  function gaugeHtml(avg) {
+    var ratio = (avg !== null && avg > 0) ? clamp(avg / GAUGE_MAX, 0, 1) : 0;
+    var dash = (GAUGE_LEN * ratio).toFixed(1);
+    var ang = (-90 + 180 * ratio).toFixed(1);
+    var h = '';
+    h += '<svg class="gauge" viewBox="0 0 120 74" aria-hidden="true">';
+    h += '<defs><linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="0">';
+    h += '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fef08a"/></linearGradient></defs>';
+    h += '<path class="g-base" d="M12 66 A48 48 0 0 1 108 66"/>';
+    h += '<path class="g-val" d="M12 66 A48 48 0 0 1 108 66" stroke-dasharray="' + dash + ' 400"/>';
+    h += '<path class="g-tick" d="M12 66 L18 66 M26.1 32.1 L30.3 36.3 M60 18 L60 24 M93.9 32.1 L89.7 36.3 M108 66 L102 66"/>';
+    h += '<g class="g-needle" transform="rotate(' + ang + ' 60 66)"><line x1="60" y1="66" x2="60" y2="27"/></g>';
+    h += '<circle class="g-cap" cx="60" cy="66" r="4.2"/>';
+    h += '</svg>';
+    h += '<div class="g-read"><b>' + (avg !== null ? nf1(avg) : '—') + '</b><span>평균 연비 km/L</span></div>';
+    return h;
+  }
+
+  function recentFuel(entries) {
+    var fuels = entries.filter(function (e) { return e.cat === 'fuel'; });
+    if (!fuels.length) return null;
+    fuels.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (a.createdAt || '') < (b.createdAt || '') ? 1 : -1;
+    });
+    return fuels[0];
   }
 
   function renderHero() {
     var ci = contractInfo(settings, state.entries);
     var has = ci.total > 0;
-    var pctRaw = has ? ci.pct : 0;
-    var pct = Math.max(0, Math.min(100, pctRaw));
-    var cls = has && pctRaw > 100 ? ' is-over' : (has && pctRaw > 85 ? ' is-warn' : '');
+    var fs = fuelSummary(state.entries);
+    var last = recentFuel(state.entries);
     var h = '';
-    h += '<div class="g-head">';
-    h +=   '<div><span class="g-eyebrow">누적 주행거리</span>';
-    h +=   '<span class="g-sub">' + esc(settings.fuel || '유종 미설정') + (has ? ' · 약정 ' + nf(ci.total) + 'km' : ' · 약정 미설정') + '</span></div>';
-    h +=   '<button class="g-link" data-act="open-settings">약정 설정</button>';
-    h += '</div>';
-    h += '<div class="odo"><span class="odo-nums">' + odoCells(ci.cur) + '</span><span class="odo-unit">km</span>';
-    if (has) h += '<span class="odo-max">/ ' + nf(ci.cap) + 'km</span>';
+
+    h += '<div class="hero-top">';
+    h +=   '<div class="hero-left">';
+    h +=     '<span class="h-label">누적 주행거리</span>';
+    h +=     '<div class="odo"><span class="odo-num">' + odoHtml(ci.cur) + '</span><span class="odo-unit">km</span></div>';
+    h +=     '<p class="odo-sub">' + (last
+      ? '최근 주유 ' + fmtDay(last.date) + (last.memo ? ' · ' + esc(last.memo) : '')
+      : '주유를 기록하면 연비가 쌓여요') + '</p>';
+    h +=   '</div>';
+    h +=   '<div class="gauge-wrap">' + gaugeHtml(fs.avg) + '</div>';
     h += '</div>';
 
     if (has) {
-      var carLeft = Math.min(96, Math.max(2, pct));
-      h += '<div class="road">';
-      h +=   '<div class="road-track"><div class="road-fill" style="width:' + pct.toFixed(2) + '%"></div></div>';
-      h +=   '<div class="road-car" style="left:' + carLeft.toFixed(2) + '%">' + CAR_SVG + '</div>';
-      h +=   '<div class="road-flag">' + FLAG_SVG + '</div>';
-      h += '</div>';
-      h += '<div class="g-meta"><span><b>' + nf(ci.driven) + '</b> / ' + nf(ci.total) + 'km</span>';
-      h += '<span>진행 <b>' + pctRaw.toFixed(1) + '%</b>' + (ci.remain !== null && ci.remain >= 0 ? ' · 남은 ' + nf(ci.remain) + 'km' : ' · ' + nf(Math.abs(ci.remain || 0)) + 'km 초과') + '</span></div>';
-
-      var dailySub = ci.startKey ? '계약 ' + nf(ci.elapsed) + '일 기준' : '기록 기준';
-      var projK = '만기 예상';
-      var projV = '<span class="gs-v">—</span>';
-      var projSub = '기간을 입력하세요';
+      var pctRaw = ci.pct;
+      var pct = clamp(pctRaw, 0, 100);
+      var cls = pctRaw > 100 ? ' over' : (pctRaw > 85 ? ' warn' : '');
+      var projTxt;
       if (ci.projected !== null) {
         if (ci.overProjected !== null && ci.overProjected > 0) {
-          projK = '만기 초과';
-          projV = '<span class="gs-v over">+' + nf(ci.overProjected) + '<small>km</small></span>';
+          projTxt = '<span class="over">만기 <b>' + nf(ci.overProjected) + 'km</b> 초과 예상</span>';
         } else if (ci.slackProjected !== null) {
-          projK = '만기 여유';
-          projV = '<span class="gs-v good">' + nf(ci.slackProjected) + '<small>km</small></span>';
+          projTxt = '<span class="good">만기 <b>' + nf(ci.slackProjected) + 'km</b> 여유</span>';
+        } else {
+          projTxt = '<span>만기 예상 —</span>';
         }
-        projSub = ci.endKey ? '만기 ' + ci.endKey.slice(2).replace(/-/g, '.') : '만기일 미입력';
+      } else {
+        projTxt = '<span>만기 ' + (ci.endKey ? fmtDateDot(ci.endKey) : '미입력') + '</span>';
       }
-      var settleV = '<span class="gs-v">—</span>';
-      var settleSub = '단가 ' + nf(ci.rate) + '원/km';
-      if (ci.settleProjected !== null) {
-        settleV = '<span class="gs-v' + (ci.settleProjected > 0 ? ' warn' : '') + '">' + nf(ci.settleProjected) + '<small>원</small></span>';
-        settleSub = ci.free > 0 ? nf(ci.free) + 'km 공제' : '공제 없음';
-      }
-      h += '<div class="gstats">';
-      h +=   '<div class="gstat"><span class="gs-k">일평균</span><span class="gs-v">' + (ci.daily > 0 ? nf1(ci.daily) : '—') + '<small>km</small></span><span class="gs-s">' + dailySub + '</span></div>';
-      h +=   '<div class="gstat"><span class="gs-k">' + projK + '</span>' + projV + '<span class="gs-s">' + projSub + '</span></div>';
-      h +=   '<div class="gstat"><span class="gs-k">예상 정산</span>' + settleV + '<span class="gs-s">' + settleSub + '</span></div>';
+      h += '<div class="c-line">';
+      h +=   '<div class="c-bar"><i class="' + cls.trim() + '" style="width:' + pct.toFixed(1) + '%"></i></div>';
+      h +=   '<div class="c-txt">';
+      h +=     '<span>약정 <b>' + pctRaw.toFixed(1) + '%</b></span>';
+      h +=     '<span>' + (ci.remain !== null && ci.remain >= 0
+        ? '남은 <b>' + nf(ci.remain) + 'km</b>'
+        : '<b>' + nf(Math.abs(ci.remain || 0)) + 'km</b> 초과') + '</span>';
+      h +=     projTxt;
+      h +=   '</div>';
       h += '</div>';
-
-      if (ci.overNow > 0) {
-        h += '<div class="alert-strip"><span>⚠️</span><span>이미 약정 주행거리를 ' + nf(ci.overNow) + 'km 넘었어요. 지금 반납하면 약 ' + nf(ci.settleNow) + '원이에요.</span></div>';
-      }
     } else {
-      var guess = estimateDaily(state.entries);
-      h += '<div class="road" style="opacity:.45">';
-      h +=   '<div class="road-track"><div class="road-fill" style="width:0%"></div></div>';
-      h +=   '<div class="road-car" style="left:2%">' + CAR_SVG + '</div>';
-      h +=   '<div class="road-flag">' + FLAG_SVG + '</div>';
+      h += '<div class="c-line">';
+      h +=   '<div class="c-empty"><span>약정 미설정 · 약정을 넣으면 남은 km와 만기 정산까지 나와요</span>';
+      h +=   '<button data-act="open-settings">약정 입력</button></div>';
       h += '</div>';
-      h += '<div class="g-empty"><p>' + (guess > 0 ? '기록 기준 일평균 ' + nf1(guess) + 'km를 달리고 있어요. ' : '') +
-           '약정 주행거리를 넣으면 남은 km와 만기 정산액까지 계산해 드려요.</p>' +
-           '<button class="btn-onNavy" data-act="open-settings">약정 입력하기</button></div>';
     }
-    el('hero-body').className = 'hero-body' + cls;
+
     el('hero-body').innerHTML = h;
   }
 
-  function renderSpend() {
-    var mk = state.month;
-    var ms = monthSummary(state.entries, mk);
-    var isCur = mk === todayKey().slice(0, 7);
-    var label = (isCur ? '이번 달' : fmtMonthLabel(mk)) + ' 유지비';
-    var h = '';
-    h += '<div class="c-head"><span class="c-eyebrow">' + esc(label) + '</span><span class="c-badge">' + ms.count + '건</span></div>';
-    h += '<div class="spend-top"><div class="big-won">' + nf(ms.total) + '<span class="unit">원</span></div></div>';
+  /* ------------------------------------------------------------------ *
+   *  홈 ② 2×2 요약 + 비율 바
+   * ------------------------------------------------------------------ */
+  function cellHtml(label, value, unit, sub) {
+    return '<div class="cell"><span class="k">' + esc(label) + '</span>' +
+      '<b class="v">' + value + (unit ? '<span>' + unit + '</span>' : '') + '</b>' +
+      '<span class="s">' + sub + '</span></div>';
+  }
 
-    if (ms.total > 0) {
-      h += '<div class="bar">';
+  function renderSummary() {
+    var p = periodSummary(state.period);
+    var per = state.period === 'month';
+    var h = '';
+    h += '<div class="sum-head"><span class="sum-title">' + (per ? '이번 달 요약' : '전체 요약') + '</span>';
+    h += '<div class="period" role="group" aria-label="기간 선택">';
+    h += '<button class="' + (per ? '' : 'on') + '" data-act="period" data-period="all">전체</button>';
+    h += '<button class="' + (per ? 'on' : '') + '" data-act="period" data-period="month">이번 달</button>';
+    h += '</div></div>';
+
+    h += '<div class="grid2">';
+    h += cellHtml(per ? '이번 달 주유비' : '총 주유비', nf(p.fuelTotal), '원',
+      p.fuelCount ? '주유 ' + p.fuelCount + '회' : '아직 주유 기록 없음');
+    h += cellHtml('평균 연비', p.avg !== null ? nf1(p.avg) : '—', p.avg !== null ? 'km/L' : '',
+      p.dist > 0 ? '주행 ' + nf(p.dist) + 'km 기준' : '구간 기록 2회부터');
+    h += cellHtml(per ? '이번 달 주유량' : '총 주유량', nf1(p.liters), 'L',
+      p.avgPrice !== null ? '평균 단가 ' + nf(p.avgPrice) + '원/L' : '단가 기록 없음');
+    h += cellHtml(per ? '이번 달 지출' : '총 지출', nf(p.total), '원',
+      '정비·기타 ' + nf(p.other) + '원');
+    h += '</div>';
+
+    h += '<div class="ratio">';
+    if (p.total > 0) {
+      h += '<div class="r-bar">';
       CATS.forEach(function (c) {
-        var v = ms.byCat[c.id] || 0;
+        var v = p.byCat[c.id] || 0;
         if (v <= 0) return;
-        h += '<span class="bar-seg" style="width:' + (v / ms.total * 100).toFixed(2) + '%;background:var(' + c.color + ')"></span>';
+        h += '<span style="width:' + (v / p.total * 100).toFixed(2) + '%;background:' + CAT_HEX[c.id] + '"></span>';
       });
       h += '</div>';
-      h += '<div class="lg">';
+      h += '<div class="r-legend">';
       CATS.forEach(function (c) {
-        var v = ms.byCat[c.id] || 0;
-        var pct = ms.total > 0 ? Math.round(v / ms.total * 100) : 0;
-        h += '<div class="lg-item' + (v > 0 ? '' : ' zero') + '">';
-        h +=   '<span class="lg-dot" style="background:var(' + c.color + ')"></span>';
-        h +=   '<span class="lg-name">' + esc(c.label) + '</span>';
-        h +=   '<span class="lg-val">' + (v > 0 ? nf(v) + '<span class="pct">' + pct + '%</span>' : '—') + '</span>';
-        h += '</div>';
+        var v = p.byCat[c.id] || 0;
+        if (v <= 0) return;
+        var pc = Math.round(v / p.total * 100);
+        h += '<span class="lg-i"><i style="background:' + CAT_HEX[c.id] + '"></i>' + esc(c.label) +
+             ' <b>' + pc + '%</b></span>';
       });
       h += '</div>';
     } else {
-      h += '<div class="spend-empty"><p>' + esc(fmtMonthLabel(mk)) + '에는 아직 쓴 돈이 없어요.</p>' +
-           '<button class="btn primary sm" data-act="open-entry">첫 기록 추가</button></div>';
+      h += '<p class="r-empty" style="margin:0">' + (per ? '이번 달 기록이 아직 없어요.' : '기록을 더하면 지출 비율이 보여요.') + '</p>';
     }
+    h += '</div>';
+
     el('spend-body').innerHTML = h;
   }
 
-  function renderFuel() {
-    var fs = fuelSummary(state.entries);
-    var h = '';
-    h += '<div class="c-head"><span class="c-eyebrow">연비</span><span class="c-badge">주유 ' + fs.count + '회</span></div>';
-    if (fs.last) {
-      h += '<div class="fuel-main"><span class="fuel-num">' + nf1(fs.last.kmpl) + '</span><span class="unit">km/L</span></div>';
-      h += '<p class="c-note">최근 구간 ' + nf(fs.last.dist) + 'km · ' + nf1(fs.last.liters) + 'L · ' + esc(fmtDay(fs.last.date)) + '</p>';
-    } else {
-      h += '<div class="fuel-main"><span class="fuel-num">—</span><span class="unit">km/L</span></div>';
-      h += '<p class="c-note">' + (fs.count > 0
-        ? '주유 한 번 더 기록하면 구간 연비가 계산돼요.'
-        : '주유할 때마다 계기판 주행거리를 같이 넣으면 구간 연비가 나와요.') + '</p>';
-    }
-    h += '<div class="fuel-row">';
-    h +=   '<div><span class="fr-k">누적 평균</span><span class="fr-v">' + (fs.avg !== null ? nf1(fs.avg) : '—') + '<small> km/L</small></span></div>';
-    h +=   '<div><span class="fr-k">누적 구간</span><span class="fr-v">' + (fs.totalDist > 0 ? nf(fs.totalDist) : '—') + '<small> km</small></span></div>';
-    h += '</div>';
-    el('fuel-body').innerHTML = h;
-  }
-
-  function renderService() {
+  /* ------------------------------------------------------------------ *
+   *  홈 ③ 다음 정비
+   * ------------------------------------------------------------------ */
+  function renderNextService() {
     var ci = contractInfo(settings, state.entries);
-    var any = state.entries.some(function (e) { return e.cat === 'service'; });
+    var items = serviceStatuses(state.entries, ci.cur);
+    var urgent = items.filter(function (i) { return i.status === 'due' || i.status === 'soon'; });
+    urgent.sort(function (a, b) {
+      if (a.status !== b.status) return a.status === 'due' ? -1 : 1;
+      return (a.left || 0) - (b.left || 0);
+    });
+
     var h = '';
-    h += '<div class="c-head"><span class="c-eyebrow">소모품 교체 시기</span><span class="c-badge">' + nf(ci.cur) + 'km 기준</span></div>';
-    if (!any) {
-      h += '<p class="c-note">정비 기록을 남기면 다음 교체 시기를 계산해 드려요. 권장 주기는 엔진오일 1만 · 에어컨필터 1.2만 · 와이퍼 1.5만 · 브레이크패드 3.5만 · 타이어 4.5만 · 배터리 6만km예요.</p>';
-    } else {
-      h += '<div class="sv-rows">';
-      SERVICE_ITEMS.forEach(function (it) {
-        var last = latestService(state.entries, it.name);
-        var lastOdo = last ? num(last.odo) : null;
-        var pillCls = 'none', pillTxt = '기록 없음', meta = '권장 ' + nf(it.km) + 'km';
-        if (last) {
-          if (lastOdo !== null) {
-            var left = lastOdo + it.km - ci.cur;
-            meta = '마지막 ' + nf(lastOdo) + 'km';
-            if (left <= 0) { pillCls = 'due'; pillTxt = '교체 시기'; }
-            else if (left <= 3000) { pillCls = 'soon'; pillTxt = nf(left) + 'km 남음'; }
-            else { pillCls = 'ok'; pillTxt = nf(left) + 'km 남음'; }
-          } else {
-            pillCls = 'ok'; pillTxt = '기록됨'; meta = fmtDay(last.date);
-          }
-        }
-        h += '<div class="sv-row">';
-        h +=   '<span class="sv-name">' + esc(it.name) + '</span>';
-        h +=   '<span class="sv-meta">' + esc(meta) + '</span>';
-        h +=   '<span class="sv-pill ' + pillCls + '">' + esc(pillTxt) + '</span>';
-        h += '</div>';
-      });
+    h += '<div class="svc-head"><b>다음 정비</b>';
+    h += '<span class="right"><span class="svc-cur">현재 ' + nf(ci.cur) + 'km</span>';
+    h += '<button class="link-btn" data-act="tab" data-tab="maint">자세히</button></span></div>';
+
+    if (!urgent.length) {
+      var upcoming = items.filter(function (i) { return i.status === 'ok' && i.left !== null; })
+        .sort(function (a, b) { return a.left - b.left; })[0];
+      var hasAny = items.some(function (i) { return i.status !== 'none'; });
+      h += '<div class="svc-empty">';
+      h += '<p>' + (hasAny
+        ? '지금 교체하거나 점검할 소모품은 없어요.' + (upcoming ? ' 가장 가까운 건 <b>' + esc(upcoming.name) + '</b> · ' + nf(upcoming.left) + 'km 남음' : '')
+        : '정비 기록을 남기면 다음 교체 시기를 계산해 드려요.') + '</p>';
+      h += '<button class="btn primary sm" data-act="open-entry">정비 기록 추가</button>';
       h += '</div>';
+      el('service-body').innerHTML = h;
+      return;
     }
+
+    var overdue = urgent.filter(function (i) { return i.status === 'due'; });
+    if (overdue.length) {
+      var names = overdue.slice(0, 2).map(function (i) { return esc(i.name); }).join('·');
+      var more = overdue.length > 2 ? ' 외 ' + (overdue.length - 2) + '개' : '';
+      var worst = overdue[0];
+      h += '<div class="svc-alert"><span>⚠️</span><span>' + names + more + ' 교체 시기를 ' +
+           nf(Math.abs(worst.left || 0)) + 'km 넘겼어요</span></div>';
+    }
+
+    h += '<div class="sv-list">';
+    urgent.slice(0, 4).forEach(function (i) {
+      var right = i.status === 'due'
+        ? nf(Math.abs(i.left || 0)) + 'km 초과'
+        : nf(i.left) + 'km 남음';
+      h += '<div class="sv-row">';
+      h +=   '<span class="sv-main"><span class="sv-name">' + esc(i.name) + '</span></span>';
+      h +=   '<span class="sv-side"><span class="sv-left">' + right + '</span>';
+      h +=   '<span class="badge ' + i.status + '">' + i.label + '</span></span>';
+      h += '</div>';
+    });
+    h += '</div>';
+
     el('service-body').innerHTML = h;
   }
 
+  /* ------------------------------------------------------------------ *
+   *  정비·약정 탭
+   * ------------------------------------------------------------------ */
+  function renderMaint() {
+    var ci = contractInfo(settings, state.entries);
+    var items = serviceStatuses(state.entries, ci.cur);
+    var h = '';
+    h += '<div class="m-head"><b>소모품 교체 시기</b><span>현재 ' + nf(ci.cur) + 'km 기준</span></div>';
+    h += '<div class="sv-list" style="margin-top:8px">';
+    items.forEach(function (i) {
+      var right = i.left === null ? '—' : (i.left > 0 ? nf(i.left) + 'km 남음' : nf(Math.abs(i.left)) + 'km 초과');
+      var sub = '권장 ' + nf(i.cycle) + 'km' + (i.sub ? ' · ' + i.sub : '');
+      h += '<div class="sv-row">';
+      h +=   '<span class="sv-main"><span class="sv-name">' + esc(i.name) + '</span>';
+      h +=   '<span class="sv-sub">' + esc(sub) + '</span></span>';
+      h +=   '<span class="sv-side col"><span class="sv-left">' + right + '</span>';
+      h +=   '<span class="badge ' + i.status + '">' + i.label + '</span></span>';
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '<div class="m-cta"><button class="btn ghost sm" data-act="open-entry">정비 기록 추가</button>' +
+         '<button class="btn ghost sm" data-act="open-settings">교체 주기 · 설정</button></div>';
+    h += '<p class="m-note">교체 시기는 정비 기록의 주행거리 + 권장 주기로 계산해요. 권장 주기에 가까워지면(3,000km 이내) 점검 임박, 넘기면 교체 필요로 표시됩니다.</p>';
+    el('maint-body').innerHTML = h;
+  }
+
+  function renderContract() {
+    var ci = contractInfo(settings, state.entries);
+    var h = '';
+    h += '<div class="m-head"><b>약정 주행거리</b>';
+    h += '<button class="link-btn" data-act="open-settings">설정</button></div>';
+
+    if (ci.total <= 0) {
+      h += '<div class="svc-empty"><p>약정 주행거리를 넣으면 진행률·일평균·만기 예상 km와 초과 정산액을 계산해 드려요. 우리캐피탈 장기렌트 계약서의 약정 km를 넣어 주세요.</p>';
+      h += '<button class="btn primary sm" data-act="open-settings">약정 입력하기</button></div>';
+      el('contract-body').innerHTML = h;
+      return;
+    }
+
+    var pct = ci.pct;
+    var cls = pct > 100 ? 'over' : (pct > 85 ? 'warn' : '');
+    h += '<div class="dl-wrap">';
+    h += '<div class="c-bar" style="margin:10px 0 4px"><i class="' + cls + '" style="width:' + clamp(pct, 0, 100).toFixed(1) + '%"></i></div>';
+    h += '<div class="c-txt" style="margin:6px 0 12px"><span>진행 <b>' + pct.toFixed(1) + '%</b></span><span>' + nf(ci.driven) + ' / ' + nf(ci.total) + 'km</span></div>';
+    h += '<dl>';
+    h += kv('계약 기간', ci.startKey
+      ? fmtDateDot(ci.startKey) + ' ~ ' + (ci.endKey ? fmtDateDot(ci.endKey) : '미입력')
+      : '시작일 미입력');
+    h += kv('약정 주행거리', nf(ci.total) + 'km');
+    h += kv('현재 주행거리', nf(ci.cur) + 'km');
+    h += kv('남은 주행거리',
+      (ci.remain >= 0 ? nf(ci.remain) + 'km' : nf(Math.abs(ci.remain)) + 'km 초과'),
+      ci.remain >= 0 ? 'em' : 'over');
+    h += kv('일평균 주행', (ci.daily > 0 ? nf1(ci.daily) : '—') + 'km',
+      '', ci.daily > 0 ? '계약 ' + nf(ci.elapsed) + '일 기준' : '');
+    h += kv('만기 예상', ci.projected !== null ? nf(ci.projected) + 'km' : '—');
+    if (ci.projected !== null) {
+      var diff = ci.projected - (ci.cap || 0);
+      h += kv('약정 대비', (diff > 0 ? '+' : '') + nf(diff) + 'km', diff > 0 ? 'warn' : 'em');
+    }
+    h += kv('예상 정산액',
+      ci.settleProjected === null ? '—' : nf(ci.settleProjected) + '원',
+      ci.settleProjected && ci.settleProjected > 0 ? 'over' : 'em');
+    h += '</dl>';
+    h += '</div>';
+    h += '<p class="m-note">초과 ' + nf(ci.rate) + '원/km · 기본 공제 ' + nf(ci.free) + 'km 기준(우리캐피탈 국산차 일반 조건). 실제 정산은 계약서 조건을 따르니 다르면 설정에서 고쳐 주세요.</p>';
+    if (ci.overNow > 0) {
+      h += '<div class="svc-alert" style="margin-bottom:14px">⚠️ <span>이미 약정을 ' + nf(ci.overNow) + 'km 넘었어요. 지금 반납하면 약 ' + nf(ci.settleNow) + '원이에요.</span></div>';
+    }
+    el('contract-body').innerHTML = h;
+  }
+
+  function kv(k, v, cls, note) {
+    return '<div class="kv"><dt>' + esc(k) + '</dt><dd class="' + (cls || '') + '">' + esc(v) +
+      (note ? '<br><span style="font-size:10.5px;font-weight:600;color:var(--ink-3)">' + esc(note) + '</span>' : '') +
+      '</dd></div>';
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  내역 탭
+   * ------------------------------------------------------------------ */
   function entryRowHtml(e) {
     var c = catOf(e.cat);
     var title = c.label, sub = [], amt = nf(e.amount);
@@ -1398,7 +1622,7 @@
     }
     if (e.memo) sub.push(esc(e.memo));
     return '<button class="entry" data-act="entry" data-id="' + esc(e.id) + '">' +
-      '<span class="eic" style="color:var(' + c.color + ');background:var(' + c.soft + ')">' + c.icon + '</span>' +
+      '<span class="eic" style="color:' + CAT_HEX[e.cat] + ';background:var(' + c.soft + ')">' + c.icon + '</span>' +
       '<span class="emain"><span class="etitle">' + title + '</span>' +
       (sub.length ? '<span class="esub">' + sub.join(' · ') + '</span>' : '') + '</span>' +
       '<span class="eamt">' + amt + '<span class="w">원</span></span>' +
@@ -1424,7 +1648,10 @@
     list.sort(byDateDesc);
 
     el('month-label').textContent = fmtMonthLabel(mk);
-    el('month-sub').textContent = mk.slice(0, 4) + '년 · ' + all.length + '건';
+    var monthTotal = 0;
+    all.forEach(function (e) { monthTotal += nz(e.amount); });
+    el('month-sub').textContent = mk.slice(0, 4) + '년 · ' + all.length + '건' +
+      (all.length ? ' · ' + nf(monthTotal) + '원' : '');
     el('filter-row').innerHTML = filterChipsHtml(all);
 
     var h = '';
@@ -1449,15 +1676,41 @@
     el('entries-body').innerHTML = h;
   }
 
+  /* ------------------------------------------------------------------ *
+   *  탭 · 전체 렌더
+   * ------------------------------------------------------------------ */
+  function applyTab() {
+    var ids = { home: 'tab-home', list: 'tab-list', maint: 'tab-maint' };
+    ['home', 'list', 'maint'].forEach(function (k) {
+      var b = el(ids[k]);
+      if (b) {
+        if (k === state.tab) b.classList.add('on'); else b.classList.remove('on');
+        b.setAttribute('aria-selected', k === state.tab ? 'true' : 'false');
+      }
+      var v = el('view-' + k);
+      if (v) v.hidden = state.tab !== k;
+    });
+  }
+
+  function setTab(t) {
+    if (['home', 'list', 'maint'].indexOf(t) < 0) return;
+    state.tab = t;
+    applyTab();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    catch (e) { try { window.scrollTo(0, 0); } catch (e2) { /* 무시 */ } }
+  }
+
   function render() {
     state._intervals = fuelIntervals(state.entries);
     var sub = [vehicleLabel(), settings.fuel || ''].filter(Boolean).join(' · ');
     el('car-name').textContent = sub;
     renderHero();
-    renderSpend();
-    renderFuel();
-    renderService();
+    renderSummary();
+    renderNextService();
+    renderMaint();
+    renderContract();
     renderList();
+    applyTab();
   }
 
   /* ------------------------------------------------------------------ *
@@ -1779,7 +2032,7 @@
     var c = catOf(e.cat);
     var h = '';
     h += '<div style="display:flex;align-items:center;gap:8px;justify-content:space-between">';
-    h +=   '<span class="detail-cat" style="color:var(' + c.color + ');background:var(' + c.soft + ')">' + c.icon + ' ' + esc(c.label) + '</span>';
+    h +=   '<span class="detail-cat" style="color:' + CAT_HEX[e.cat] + ';background:var(' + c.soft + ')">' + c.icon + ' ' + esc(c.label) + '</span>';
     h +=   '<span style="font-size:11.5px;color:var(--ink-3)">' + esc(fmtDay(e.date)) + '</span>';
     h += '</div>';
     h += '<div class="detail-amt" style="margin-top:8px">' + nf(e.amount) + '<span class="w">원</span></div>';
@@ -1793,7 +2046,7 @@
     el('detail-foot').innerHTML =
       '<div class="sheet-foot">' +
       '<button class="btn ghost" data-act="edit">수정</button>' +
-      '<button class="btn ghost" data-act="ask-delete" style="color:var(--red);border-color:rgba(180,69,60,.35)">삭제</button>' +
+      '<button class="btn ghost" data-act="ask-delete" style="color:var(--red);border-color:rgba(180,57,47,.3)">삭제</button>' +
       '</div>';
   }
 
@@ -2013,11 +2266,16 @@
     if (!actEl) return;
     var act = actEl.getAttribute('data-act');
     switch (act) {
+      case 'tab': setTab(actEl.getAttribute('data-tab')); break;
+      case 'period':
+        state.period = actEl.getAttribute('data-period') === 'month' ? 'month' : 'all';
+        renderSummary();
+        break;
       case 'open-entry': openEntry(null); break;
       case 'open-settings': openSettings(); break;
       case 'month':
         state.month = addMonths(state.month || todayKey().slice(0, 7), parseInt(actEl.getAttribute('data-delta'), 10) || 0);
-        render();
+        renderList();
         break;
       case 'filter':
         state.filter = actEl.getAttribute('data-filter') || 'all';
@@ -2143,11 +2401,13 @@
       fmtDay: fmtDay, fmtMonthLabel: fmtMonthLabel, daysBetween: daysBetween,
       fuelIntervals: fuelIntervals, fuelSummary: fuelSummary, previousFuel: previousFuel,
       contract: contractInfo, monthSummary: monthSummary, latestOdo: latestOdo,
-      latestService: latestService, serviceItems: function () { return SERVICE_ITEMS.slice(); }
+      latestService: latestService, serviceStatuses: serviceStatuses,
+      periodSummary: periodSummary, serviceItems: function () { return SERVICE_ITEMS.slice(); }
     },
     state: state,
     reload: reload,
     render: render,
+    setTab: setTab,
     openEntry: openEntry,
     openDetail: openDetail,
     openSettings: openSettings,

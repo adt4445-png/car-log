@@ -1,6 +1,6 @@
 /* 차계부 service worker — offline app shell only.
    Every record lives in this device's localStorage; nothing is sent anywhere. */
-const CACHE = "car-log-v1";
+const CACHE = "car-log-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,8 @@ const ASSETS = [
   "./icon.svg",
   "./icon-192.png",
   "./icon-512.png",
-  "./apple-touch-icon.png"
+  "./apple-touch-icon.png",
+  "./fonts/DSEG7Classic-Bold.ttf"
 ];
 
 self.addEventListener("install", (event) => {
